@@ -22,7 +22,8 @@ Hoverkraft-branded theme for [Slidev](https://sli.dev/), organized with the same
 
 - **Enforced branding**: Colors and typography follow the Hoverkraft visual system.
 - **Slidev-native structure**: Published theme assets live in `packages/theme` using Slidev's `layouts` and `styles` conventions.
-- **Default addons**: Typst, pager, progress, zoom, pane, and Rabbit support are enabled through theme defaults.
+- **Included addons** provide Typst rendering and Rabbit's presentation timer.
+- **Presenter Mode** shows notes and the next slide. Press `o` for Quick Overview.
 - **Example deck**: `packages/slides` provides a local Slidev deck for QA and documentation.
 - **Package verification**: CI builds, packs, installs, and rebuilds the example deck from the produced tarball.
 
@@ -35,11 +36,8 @@ Hoverkraft-branded theme for [Slidev](https://sli.dev/), organized with the same
 
 ## Installation
 
-```bash
-npm install -D @hoverkraft/slidev-theme
-```
-
-The theme ships its default addon stack as package dependencies, so installing the theme pulls in the supported addon set automatically:
+Use Slidev 53.5 or later with Node.js 22.22+ on 22.x, 24.11+ on 24.x, or 26 and later.
+Install the theme in your deck with npm.
 
 ```bash
 npm install -D @hoverkraft/slidev-theme
@@ -67,8 +65,6 @@ Built with Hoverkraft Slidev theme.
 
 ## Development
 
-Requires Node.js `>=20.12.0` for the local Slidev slides workspace.
-
 Use the root workspace commands for daily work:
 
 ```bash
@@ -95,16 +91,10 @@ Theme unit tests live in `packages/theme/test`. The slides package is intentiona
 
 ## Default Addons
 
-The theme enables these addons through `slidev.defaults.addons`:
+- Slidev automatically loads [`@slidev/addon-typst`](https://sli.dev/features/typst) for fenced `typst` blocks.
+- The theme enables [`slidev-addon-rabbit`](https://github.com/kaakaa/slidev-addon-rabbit) by default. Append `?time=10` to the deck URL for a ten-minute timer.
 
-- [`slidev-addon-typst`](https://github.com/shigma/slidev-addon-typst)
-- [`slidev-component-pager`](https://github.com/Smile-SA/slidev-component-pager)
-- [`slidev-component-progress`](https://github.com/Smile-SA/slidev-component-progress)
-- [`slidev-component-zoom`](https://github.com/Smile-SA/slidev-component-zoom)
-- [`slidev-pane`](https://github.com/xunz3/slidev-pane)
-- [`slidev-addon-rabbit`](https://github.com/kaakaa/slidev-addon-rabbit)
-
-Declaring `addons` in a deck replaces the theme default list, so decks that customize addons should include any Hoverkraft defaults they still need.
+The theme installs both packages. If you set `addons` in your deck, include `slidev-addon-rabbit` to keep the timer.
 
 ## Maintainer documentation
 

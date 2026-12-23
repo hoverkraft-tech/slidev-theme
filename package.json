@@ -9,7 +9,7 @@
 		"url": "https://github.com/hoverkraft-tech/slidev-theme.git"
 	},
 	"engines": {
-		"node": ">=20.12.0"
+		"node": "^22.22.0 || ^24.11.0 || >=26.0.0"
 	},
 	"workspaces": [
 		"packages/theme",
@@ -25,5 +25,10 @@
 		"test": "npm run test --workspaces --if-present",
 		"test:ci": "npm run test:ci --workspaces --if-present",
 		"pack": "npm pack --workspace=@hoverkraft/slidev-theme"
+	},
+	"overrides": {
+		"pptxgenjs@4.0.1": {
+			"image-size": "^2.4.0"
+		}
 	}
 }

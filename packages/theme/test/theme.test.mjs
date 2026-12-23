@@ -14,29 +14,20 @@ const styleEntrypoint = fs.readFileSync(
 	"utf8",
 );
 
-const defaultAddons = [
-	"slidev-addon-typst",
-	"slidev-pane",
-	"slidev-addon-rabbit",
-];
-
 test("package exposes Slidev theme metadata", () => {
 	assert.equal(pkg.name, "@hoverkraft/slidev-theme");
 	assert.ok(pkg.keywords.includes("slidev-theme"));
+	assert.ok(pkg.engines.slidev);
+	assert.equal(pkg.peerDependencies["@slidev/cli"], pkg.engines.slidev);
 	assert.equal(pkg.slidev.defaults.fonts.sans, "Inter");
 	assert.equal(pkg.slidev.defaults.fonts.mono, "Roboto Mono");
 });
 
-test("package enables the Hoverkraft default addon stack", () => {
-	assert.deepEqual(pkg.slidev.defaults.addons, defaultAddons);
-	assert.equal(pkg.peerDependencies["@slidev/cli"], ">=51.0.0");
-	assert.equal(pkg.engines.slidev, ">=51.0.0");
-
-	for (const addon of defaultAddons) {
-		assert.ok(
-			pkg.dependencies[addon],
-			`${addon} should be declared as a theme dependency`,
-		);
+test("theme supplies Typst and enables Rabbit by default", () => {
+	assert.ok(pkg.slidev.defaults.addons.includes("slidev-addon-rabbit"));
+	assert.ok(pkg.dependencies["@slidev/addon-typst"]);
+	for (const addon of pkg.slidev.defaults.addons) {
+		assert.ok(pkg.dependencies[addon], `Missing theme dependency: ${addon}`);
 	}
 });
 

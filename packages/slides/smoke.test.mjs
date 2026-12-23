@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { typstCodeblockTransformer } from "@slidev/addon-typst";
 
 const deck = fs.readFileSync(new URL("./example.md", import.meta.url), "utf8");
 const globalTop = fs.readFileSync(
@@ -26,21 +27,31 @@ test("example deck does not override theme-owned fonts", () => {
 	assert.equal(themePkg.slidev.defaults.fonts.mono, "Roboto Mono");
 });
 
-test("example deck relies on theme-owned default addons", () => {
-	for (const addon of themePkg.slidev.defaults.addons) {
-		assert.ok(
-			themePkg.dependencies[addon],
-			`${addon} should be installed by the theme package`,
-		);
+test("example deck relies on the theme for addons", () => {
+	assert.doesNotMatch(deck, /^addons:/m);
+	const addons = [...themePkg.slidev.defaults.addons, "@slidev/addon-typst"];
+	for (const addon of addons) {
 		assert.equal(pkg.dependencies[addon], undefined);
+		assert.equal(pkg.devDependencies[addon], undefined);
 	}
 });
 
 test("example deck showcases Slidev capabilities", () => {
 	assert.match(deck, /<v-clicks>/);
-	assert.match(deck, /```ts \{all\|1-5\|7-11\|13-16\|all\}/);
-	assert.match(deck, /```typst/);
+	assert.match(deck, /```ts \{all\|1-5\|7-8\|10-16\|all\}/);
 	assert.match(deck, /zoom:\s*0\.92/);
+});
+
+test("the Typst example renders both its caption and equation", async () => {
+	const block = deck.match(/^```typst\r?\n([\s\S]*?)^```/m);
+	assert.ok(block, "Missing Typst example");
+	const html = await typstCodeblockTransformer({
+		info: "typst",
+		code: block[1],
+		options: { roots: [], data: { config: {} } },
+	});
+	assert.match(html, /Hoverkraft/);
+	assert.match(html, /<(svg|math)\b/);
 });
 
 test("example deck showcases the Hoverkraft logo components", () => {

@@ -32,7 +32,7 @@ A modern, light, and professional design system for Slidev decks.
   <ul>
    <li>Clicks, lists, and presenter flow</li>
    <li>Highlighted code blocks</li>
-   <li>Typst, pane, Rabbit, and theme-owned deck chrome</li>
+   <li>Typst, Rabbit, and the slide progress bar</li>
   </ul>
  </div>
 </div>
@@ -145,23 +145,22 @@ Slidev's built-in `zoom:` frontmatter can scale dense slides when a section need
 
 ## Code Highlighting
 
-```ts {all|1-5|7-11|13-16|all}
+```ts {all|1-5|7-8|10-16|all}
 type ThemePackage = {
   name: "@hoverkraft/slidev-theme";
-  defaults: {
-    fonts: Record<"sans" | "serif" | "mono", string>;
-    addons: string[];
-  };
+  dependencies: Record<string, string>;
+  slidev: { defaults: { addons: string[] } };
 };
 
-const requiredAddons = [
-  "slidev-addon-typst",
-  "slidev-pane",
-  "slidev-addon-rabbit",
-];
+const typst = "@slidev/addon-typst";
+const rabbit = "slidev-addon-rabbit";
 
 export function isReady(theme: ThemePackage) {
-  return requiredAddons.every((addon) => theme.defaults.addons.includes(addon));
+  return (
+    typst in theme.dependencies &&
+    rabbit in theme.dependencies &&
+    theme.slidev.defaults.addons.includes(rabbit)
+  );
 }
 ```
 
@@ -169,37 +168,35 @@ export function isReady(theme: ThemePackage) {
 
 ## Typst Addon
 
-The theme enables `slidev-addon-typst`, so decks can render Typst blocks without adding addon config.
+The theme installs `@slidev/addon-typst`. Slidev loads it when it detects a Typst code block.
 
 ```typst
-#set text(font: "Inter", size: 24pt)
-#align(center)[
- #text(fill: rgb("#0073cc"), weight: "bold")[Hoverkraft]
- \
- #text(size: 16pt)[Theme defaults rendered through Typst]
-]
+#html.div(class: "grid justify-items-center text-center")[
+  *Hoverkraft* \
+  Theme defaults rendered through Typst
 
-$ sum_(i=1)^n i = (n(n + 1)) / 2 $
+  $ sum_(i=1)^n i = (n(n + 1)) / 2 $
+]
 ```
 
 ---
 
-## Default Addon Stack
+## Addons and Presenter Mode
 
 <div class="hk-grid hk-grid--2 mt-8">
  <div class="hk-card">
   <h3>Visible In This Deck</h3>
   <ul>
-  <li>The global overlay renders progress and page count from <code>$nav</code>.</li>
+   <li>The global overlay renders progress and page count from <code>$nav</code>.</li>
+   <li>Slidev detects and renders Typst blocks automatically.</li>
    <li><code>slidev-addon-rabbit</code> can show time progress with <code>?time=10</code>.</li>
   </ul>
  </div>
  <div class="hk-card">
-  <h3>Interaction Helpers</h3>
+  <h3>Presenter Mode</h3>
   <ul>
-  <li>Slidev supports built-in per-slide scaling with <code>zoom:</code> frontmatter.</li>
-   <li><code>slidev-pane</code> adds pane presenter mode and the <code>p</code> shortcut.</li>
-   <li><code>slidev-addon-typst</code> renders Typst code blocks.</li>
+   <li>Open Presenter Mode from the navigation bar to see notes and the next slide.</li>
+   <li>Press <kbd>o</kbd> for Quick Overview to jump between slides.</li>
   </ul>
  </div>
 </div>
