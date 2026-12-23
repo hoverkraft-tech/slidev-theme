@@ -37,12 +37,14 @@
 	},
 	"dependencies": {
 		"@slidev/addon-typst": "^53.5.2",
+		"dompurify": "^3.5.2",
 		"slidev-addon-rabbit": "^0.4.0"
 	},
 	"files": [
 		"components",
 		"layouts",
 		"styles",
+		"vite.config.mjs",
 		"README.md",
 		"LICENSE"
 	],
