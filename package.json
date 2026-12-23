@@ -25,5 +25,10 @@
 		"test": "npm run test --workspaces --if-present",
 		"test:ci": "npm run test:ci --workspaces --if-present",
 		"pack": "npm pack --workspace=@hoverkraft/slidev-theme"
+	},
+	"overrides": {
+		"pptxgenjs@4.0.1": {
+			"image-size": "^2.4.0"
+		}
 	}
 }
