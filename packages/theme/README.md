@@ -4,13 +4,8 @@ Hoverkraft-branded theme for [Slidev](https://sli.dev/).
 
 ## Usage
 
-Install the theme in a Slidev deck:
-
-```bash
-npm install -D @hoverkraft/slidev-theme
-```
-
-The theme enables Typst, pane, and Rabbit addons by default, and ships them as package dependencies so decks do not need to install them separately:
+Use Slidev 53.5 or later with Node.js 22.22+ on 22.x, 24.11+ on 24.x, or 26 and later.
+Install the theme in your deck with npm.
 
 ```bash
 npm install -D @hoverkraft/slidev-theme
@@ -91,13 +86,12 @@ Or as a global bottom layer in a deck:
 
 ## Default Addons
 
-The theme enables these addons through `slidev.defaults.addons`:
+The theme installs [`@slidev/addon-typst`](https://sli.dev/features/typst) and [`slidev-addon-rabbit`](https://github.com/kaakaa/slidev-addon-rabbit).
+Slidev detects fenced `typst` blocks automatically. If you set `addons` in your deck, include `slidev-addon-rabbit` to keep the timer.
 
-- [`slidev-addon-typst`](https://github.com/shigma/slidev-addon-typst)
-- [`slidev-pane`](https://github.com/xunz3/slidev-pane)
-- [`slidev-addon-rabbit`](https://github.com/kaakaa/slidev-addon-rabbit)
+Open [Presenter Mode](https://sli.dev/guide/ui#presenter-mode) from the navigation bar for speaker notes and a preview of the next slide. Press `o` for Quick Overview.
 
-Slide counters and progress chrome can be built with Slidev's `$nav` global context, and slide scaling uses Slidev's built-in `zoom:` frontmatter support.
+Use Slidev's `$nav` global context for slide counters and progress bars, and `zoom:` in slide frontmatter for scaling.
 
 ## Development
 
